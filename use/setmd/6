@@ -1,0 +1,22 @@
+#include <iostream>
+#include <set>
+using namespace std;
+
+int rangeCount(const set<int>& s, int low, int high) {
+    if (low > high) {
+        return 0;
+    }
+
+    auto first = s.lower_bound(low);
+    auto last = s.upper_bound(high);
+
+    return distance(first, last);
+}
+
+int main() {
+    set<int> s = {1, 3, 5, 7, 9, 11, 13, 15};
+
+    cout << rangeCount(s, 5, 11) << '\n';
+
+    return 0;
+}
