@@ -1,0 +1,40 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <map>
+#include <algorithm>
+using namespace std;
+
+vector<vector<string>> groupAnagrams(const vector<string>& words) {
+    map<string, vector<string>> groups;
+
+    for (string word : words) {
+        string key = word;
+        sort(key.begin(), key.end());
+        groups[key].push_back(word);
+    }
+
+    vector<vector<string>> result;
+
+    for (const auto& pair : groups) {
+        result.push_back(pair.second);
+    }
+
+    return result;
+}
+
+int main() {
+    vector<string> words = {"eat", "tea", "tan", "ate", "nat", "bat"};
+
+    vector<vector<string>> result = groupAnagrams(words);
+
+    for (const auto& group : result) {
+        cout << "[";
+        for (const string& word : group) {
+            cout << word << " ";
+        }
+        cout << "]" << endl;
+    }
+
+    return 0;
+}
