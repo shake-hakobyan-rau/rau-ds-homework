@@ -1,0 +1,53 @@
+#include <iostream>
+#include <vector>
+#include <set>
+using namespace std;
+
+class TimeInterval {
+public:
+    int start;
+    int end;
+
+    TimeInterval(int start, int end) {
+        this->start = start;
+        this->end = end;
+    }
+
+    bool operator<(const TimeInterval& other) const {
+        return end <= other.start || other.end <= start
+            ? start < other.start
+            : false;
+    }
+};
+
+vector<TimeInterval> getNonOverlapingIntervals(const vector<TimeInterval>& intervals) {
+    set<TimeInterval> s;
+
+    for (const TimeInterval& interval : intervals) {
+        s.insert(interval);
+    }
+
+    vector<TimeInterval> result;
+
+    for (const TimeInterval& interval : s) {
+        result.push_back(interval);
+    }
+
+    return result;
+}
+
+int main() {
+    vector<TimeInterval> intervals = {
+        TimeInterval(60, 120),
+        TimeInterval(100, 180),
+        TimeInterval(200, 240)
+    };
+
+    vector<TimeInterval> result = getNonOverlapingIntervals(intervals);
+
+    for (const TimeInterval& interval : result) {
+        cout << "(" << interval.start << ", " << interval.end << ")" << endl;
+    }
+
+    return 0;
+}
