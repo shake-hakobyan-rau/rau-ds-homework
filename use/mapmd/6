@@ -1,0 +1,49 @@
+#include <iostream>
+#include <vector>
+#include <map>
+#include <algorithm>
+using namespace std;
+
+vector<int> topKFrequent(const vector<int>& nums, int k) {
+    map<int, int> freq;
+
+    for (int x : nums) {
+        freq[x]++;
+    }
+
+    vector<pair<int, int>> elements;
+
+    for (const auto& p : freq) {
+        elements.push_back({p.first, p.second});
+    }
+
+    sort(elements.begin(), elements.end(),
+        [](const pair<int, int>& a, const pair<int, int>& b) {
+            if (a.second == b.second) {
+                return a.first < b.first;
+            }
+            return a.second > b.second;
+        });
+
+    vector<int> result;
+
+    for (int i = 0; i < k && i < elements.size(); i++) {
+        result.push_back(elements[i].first);
+    }
+
+    return result;
+}
+
+int main() {
+    vector<int> nums = {1, 1, 1, 2, 2, 3};
+
+    vector<int> result = topKFrequent(nums, 2);
+
+    for (int x : result) {
+        cout << x << " ";
+    }
+
+    cout << endl;
+
+    return 0;
+}
