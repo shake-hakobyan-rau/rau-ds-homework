@@ -1,0 +1,105 @@
+#include <iostream>
+#include <string>
+#include <vector>
+#include <map>
+#include <set>
+using namespace std;
+
+class Transaction {
+public:
+    string category;
+    double amount;
+    int timestamp;
+
+    Transaction(string category, double amount, int timestamp) {
+        this->category = category;
+        this->amount = amount;
+        this->timestamp = timestamp;
+    }
+
+    bool operator<(const Transaction& other) const {
+        if (category != other.category) {
+            return category < other.category;
+        }
+        return timestamp < other.timestamp;
+    }
+};
+
+class TransactionManager {
+private:
+    map<string, set<Transaction>> transactions;
+
+public:
+    void addTransaction(const Transaction& t) {
+        transactions[t.category].insert(t);
+    }
+
+    double getTotalByCategory(const string& category) {
+        double total = 0.0;
+
+        auto it = transactions.find(category);
+
+        if (it == transactions.end()) {
+            return 0.0;
+        }
+
+        for (const Transaction& t : it->second) {
+            total += t.amount;
+        }
+
+        return total;
+    }
+
+    double getTotalByCategoryInTimeRange(const string& category, int start, int end) {
+        double total = 0.0;
+
+        auto it = transactions.find(category);
+
+        if (it == transactions.end()) {
+            return 0.0;
+        }
+
+        for (const Transaction& t : it->second) {
+            if (t.timestamp >= start && t.timestamp <= end) {
+                total += t.amount;
+            }
+        }
+
+        return total;
+    }
+
+    vector<string> getAllCategories() {
+        vector<string> result;
+
+        for (const auto& pair : transactions) {
+            result.push_back(pair.first);
+        }
+
+        return result;
+    }
+};
+
+int main() {
+    TransactionManager manager;
+
+    manager.addTransaction(Transaction("Food", 50.0, 1000));
+    manager.addTransaction(Transaction("Transport", 20.0, 1001));
+    manager.addTransaction(Transaction("Food", 30.0, 1002));
+    manager.addTransaction(Transaction("Food", 25.0, 1500));
+
+    double foodTotal = manager.getTotalByCategory("Food");
+    cout << foodTotal << endl;
+
+    double foodInRange = manager.getTotalByCategoryInTimeRange("Food", 1000, 1002);
+    cout << foodInRange << endl;
+
+    vector<string> categories = manager.getAllCategories();
+
+    for (const string& category : categories) {
+        cout << category << " ";
+    }
+
+    cout << endl;
+
+    return 0;
+}
