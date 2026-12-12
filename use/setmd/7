@@ -1,0 +1,39 @@
+#include <iostream>
+#include <vector>
+#include <set>
+using namespace std;
+
+vector<int> symmetricDifference(const vector<int>& arr1, const vector<int>& arr2) {
+    set<int> s1(arr1.begin(), arr1.end());
+    set<int> s2(arr2.begin(), arr2.end());
+    set<int> result;
+
+    for (int x : s1) {
+        if (s2.find(x) == s2.end()) {
+            result.insert(x);
+        }
+    }
+
+    for (int x : s2) {
+        if (s1.find(x) == s1.end()) {
+            result.insert(x);
+        }
+    }
+
+    return vector<int>(result.begin(), result.end());
+}
+
+int main() {
+    vector<int> arr1 = {1, 2, 3, 4};
+    vector<int> arr2 = {3, 4, 5, 6};
+
+    vector<int> result = symmetricDifference(arr1, arr2);
+
+    for (int x : result) {
+        cout << x << " ";
+    }
+
+    cout << endl;
+
+    return 0;
+}

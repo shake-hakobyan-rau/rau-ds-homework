@@ -1,0 +1,38 @@
+#include <iostream>
+#include <set>
+#include <cstdlib>
+using namespace std;
+
+int findClosest(const set<int>& s, int target) {
+    if (s.empty()) {
+        return -1;
+    }
+
+    auto it = s.lower_bound(target);
+
+    if (it == s.begin()) {
+        return *it;
+    }
+
+    if (it == s.end()) {
+        return *prev(it);
+    }
+
+    int right = *it;
+    int left = *prev(it);
+
+    if (abs(target - left) <= abs(right - target)) {
+        return left;
+    }
+
+    return right;
+}
+
+int main() {
+    set<int> s = {1, 5, 10, 15, 20};
+
+    cout << findClosest(s, 12) << '\n';
+    cout << findClosest(s, 13) << '\n';
+
+    return 0;
+}

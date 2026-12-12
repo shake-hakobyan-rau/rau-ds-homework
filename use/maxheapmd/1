@@ -1,0 +1,31 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class BinaryHeap {
+public:
+    size_t parent(size_t i) const {
+        if (i == 0) {
+            throw out_of_range("Root has no parent");
+        }
+        return (i - 1) / 2;
+    }
+
+    size_t leftChild(size_t i) const {
+        return 2 * i + 1;
+    }
+
+    size_t rightChild(size_t i) const {
+        return 2 * i + 2;
+    }
+};
+
+int main() {
+    BinaryHeap heap;
+
+    cout << heap.parent(1) << endl;
+    cout << heap.leftChild(1) << endl;
+    cout << heap.rightChild(1) << endl;
+
+    return 0;
+}

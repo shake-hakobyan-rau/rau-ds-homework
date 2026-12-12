@@ -1,0 +1,137 @@
+#include <iostream>
+#include <vector>
+#include <stdexcept>
+using namespace std;
+
+template <typename T>
+class MaxHeap {
+private:
+    vector<T> heap;
+
+    size_t parent(size_t i) const {
+        return (i - 1) / 2;
+    }
+
+    size_t leftChild(size_t i) const {
+        return 2 * i + 1;
+    }
+
+    size_t rightChild(size_t i) const {
+        return 2 * i + 2;
+    }
+
+    void siftUp(size_t i) {
+        while (i > 0 && heap[i] > heap[parent(i)]) {
+            swap(heap[i], heap[parent(i)]);
+            i = parent(i);
+        }
+    }
+
+    void siftDown(size_t i) {
+        size_t n = heap.size();
+
+        while (leftChild(i) < n) {
+            size_t largest = leftChild(i);
+            size_t right = rightChild(i);
+
+            if (right < n && heap[right] > heap[largest]) {
+                largest = right;
+            }
+
+            if (heap[i] >= heap[largest]) {
+                break;
+            }
+
+            swap(heap[i], heap[largest]);
+            i = largest;
+        }
+    }
+
+public:
+    MaxHeap() = default;
+
+    MaxHeap(const vector<T>& data) {
+        heap = data;
+
+        for (size_t i = heap.size() / 2; i > 0; --i) {
+            siftDown(i - 1);
+        }
+    }
+
+    void push(const T& value) {
+        heap.push_back(value);
+        siftUp(heap.size() - 1);
+    }
+
+    void pop() {
+        if (heap.empty()) {
+            throw out_of_range("Heap is empty");
+        }
+
+        heap[0] = heap.back();
+        heap.pop_back();
+
+        if (!heap.empty()) {
+            siftDown(0);
+        }
+    }
+
+    const T& top() const {
+        if (heap.empty()) {
+            throw out_of_range("Heap is empty");
+        }
+
+        return heap[0];
+    }
+
+    size_t size() const {
+        return heap.size();
+    }
+
+    bool empty() const {
+        return heap.empty();
+    }
+
+    void clear() {
+        heap.clear();
+    }
+
+    void print() const {
+        for (const T& x : heap) {
+            cout << x << " ";
+        }
+        cout << endl;
+    }
+
+    static bool isHeap(const vector<T>& data) {
+        size_t n = data.size();
+
+        for (size_t i = 0; i < n / 2; ++i) {
+            size_t left = 2 * i + 1;
+            size_t right = 2 * i + 2;
+
+            if (left < n && data[i] < data[left]) {
+                return false;
+            }
+
+            if (right < n && data[i] < data[right]) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+};
+
+int main() {
+    vector<int> validHeap = {50, 30, 20, 10, 5};
+    vector<int> invalidHeap = {10, 30, 20, 50, 5};
+
+    bool result1 = MaxHeap<int>::isHeap(validHeap);
+    bool result2 = MaxHeap<int>::isHeap(invalidHeap);
+
+    cout << result1 << endl;
+    cout << result2 << endl;
+
+    return 0;
+}

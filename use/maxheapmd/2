@@ -1,0 +1,58 @@
+#include <iostream>
+#include <vector>
+#include <stdexcept>
+using namespace std;
+
+class BinaryHeap {
+private:
+    vector<int> heap;
+
+public:
+    size_t parent(size_t i) const {
+        if (i == 0) {
+            throw out_of_range("Root has no parent");
+        }
+        return (i - 1) / 2;
+    }
+
+    size_t leftChild(size_t i) const {
+        return 2 * i + 1;
+    }
+
+    size_t rightChild(size_t i) const {
+        return 2 * i + 2;
+    }
+
+    void siftUp(size_t i) {
+        while (i > 0 && heap[i] > heap[parent(i)]) {
+            swap(heap[i], heap[parent(i)]);
+            i = parent(i);
+        }
+    }
+
+    void print() const {
+        for (int x : heap) {
+            cout << x << " ";
+        }
+        cout << endl;
+    }
+
+    void add(int value) {
+        heap.push_back(value);
+        siftUp(heap.size() - 1);
+    }
+};
+
+int main() {
+    BinaryHeap h;
+
+    h.add(50);
+    h.add(30);
+    h.add(20);
+    h.add(10);
+    h.add(40);
+
+    h.print();
+
+    return 0;
+}
