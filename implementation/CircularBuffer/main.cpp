@@ -1,3 +1,4 @@
+
 #include "CircularBuffer.h"
 #include <cassert>
 #include <iostream>
@@ -15,7 +16,7 @@
 //   9. back()                          - последний элемент
 //  10. is_full()                       - буфер полон
 //  11. is_empty()                      - буфер пуст
-//  12. clear()                         - очистить
+//  12. clear()                          - очистить
 //  13. size()                          - количество элементов
 //  14. capacity()                      - размер буфера
 //
@@ -25,7 +26,6 @@
 // Каждый тест должен проверять:
 //   - Нормальный случай
 //   - Граничные случаи
-
 
 void test_push_back() {
     CircularBuffer<int> buf(5);
@@ -60,7 +60,6 @@ void test_push_back() {
 // void test_clear() { ... }
 // void test_copy_constructor() { ... }
 // void test_assignment_operator() { ... }
-
 
 int main() {
     std::cout << "Running CircularBuffer tests" << std::endl;
